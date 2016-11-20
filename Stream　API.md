@@ -1,9 +1,9 @@
-# Cranberries Stream Library 爆誕
+# Cranberries Stream API Library 爆誕
 
 Cranberries Libraries の最新作ができました。
-今回はストリームライブラリででっす！
+今回はストリームAPIライブラリででっす！
 
-# ストリームとは
+# ストリームAPIとは
 
 Java8のStream APIが一番近い。
 C#のLINQも近い。
