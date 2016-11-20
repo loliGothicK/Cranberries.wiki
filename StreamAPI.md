@@ -282,17 +282,17 @@ make_stream::repeat(1, 4); // { 1, 1, 1, 1 }
 template < typename T >
 static
 CyclicStream<T>
-cyclic(std::initializer_list<T> il)
+cyclic(std::initializer_list<T> il);
 
 template < typename Range >
 static
 CyclicStream<typename std::decay_t<Range>::value_type>
-cyclic(Range&& range)
+cyclic(Range&& range);
 
 template < typename Iterator >
 static
 CyclicStream<typename std::decay_t<Iterator>::value_type>
-cyclic(Iterator&& first, Iterator&& last)
+cyclic(Iterator&& first, Iterator&& last);
 ```
 
 Example)
