@@ -286,7 +286,7 @@ cyclic(std::initializer_list<T> il)
 
 template < typename Range >
 static
-CyclicStream<typename std::decay_t<Rnage>::value_type>
+CyclicStream<typename std::decay_t<Range>::value_type>
 cyclic(Range&& range)
 
 template < typename Iterator >
