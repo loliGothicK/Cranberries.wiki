@@ -1152,7 +1152,7 @@ make_stream::counter(1) // [ 1,2,3,... )
   ;
 ```
 
-- transform(tramsformed)
+- transform(transformed)
 
 全単射。全要素に関数を適用し、返り値により要素を書き換える。
 
@@ -1162,15 +1162,15 @@ Example）
 
 ```cpp
 make_stream::range(1,5) // { 1,2,3,4 }
-  >> tramsformed( [](auto&& a){ return a*2; } ) // { 2,4,6,8 }
+  >> transformed( [](auto&& a){ return a*2; } ) // { 2,4,6,8 }
   ;
 
 make_stream::range(1,5) // { 1,2,3,4 }
-  .tramsform( [](auto&& a){ return a*2; } ) // { 2,4,6,8 }
+  .transform( [](auto&& a){ return a*2; } ) // { 2,4,6,8 }
   ;
 
 make_stream::counter(1) // [ 1,2,3,... )
-  >> tramsformed( [](auto&& a){ return a*2; } ) // [ 2,4,6,... )
+  >> transformed( [](auto&& a){ return a*2; } ) // [ 2,4,6,... )
   ;
 ```
 
