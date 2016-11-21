@@ -1302,7 +1302,7 @@ make_stream::counter( 1 )
 
 - peeked
 - replaced
-- replaed_if
+- replaced_if
 
 - distinctly
 - uniquely
