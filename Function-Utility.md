@@ -14,23 +14,23 @@ cranberries/func_util/composition.hpp
 
 ### クラス
 
-* **composition_t<F,G>**
+* **composited<F,G>**
 
 宣言：
 
 ```cpp
   template < class F, class G >
-  class composition_t;
+  class composited;
 ```
 
 コンストラクタ：
 
 ```
-    constexpr composition_t(const F& f, const G& g) noexcept
-    constexpr composition_t(F&& f, const G& g) noexcept
-    constexpr composition_t(const F& f, G&& g) noexcept
-    constexpr composition_t(F&& f, G&& g) noexcept
-    constexpr composition_t() noexcept
+    constexpr composited(const F& f, const G& g) noexcept
+    constexpr composited(F&& f, const G& g) noexcept
+    constexpr composited(const F& f, G&& g) noexcept
+    constexpr composited(F&& f, G&& g) noexcept
+    constexpr composited() noexcept
 ```
 
 メンバ関数：
@@ -61,7 +61,7 @@ Function Call.
 ```cpp
 template < class F, class G >
 constexpr
-composition_t<std::decay_t<F>, std::decay_t<G>>
+composited<std::decay_t<F>, std::decay_t<G>>
 composition(F&& f, G&& g) noexcept;
 
 template < class F, class G, class... Rest >
