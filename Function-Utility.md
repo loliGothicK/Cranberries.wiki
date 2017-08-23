@@ -1,0 +1,91 @@
+# Cranberries.FuncUtil
+
+* 関数の合成
+* 関数のカリー化
+* 関数に引数を渡す演算子と補助クラス群
+
+の3つが含まれるライブラリ
+個別にインクルードすることもできるが
+cranberries/func_util.hppをインクルードすればすべて含まれる
+
+## 関数の合成
+
+cranberries/func_util/composition.hpp
+
+* composition(関数1, 関数2, 関数3, ... , 関数N)
+
+作用：
+
+関数1(関数2(関数3(...)))のような合成関数をつくる
+
+例：
+
+```cpp
+int f(int a) { return a + 1; }
+int g(int a) { return a * a; }
+auto h = cranberries::composition(g, f);
+
+h(2); // g(f(2)) と同じ
+```
+
+## 関数のカリー化
+
+cranberries/func_util/composition.hpp
+
+* curry(関数)
+
+作用：  
+カリー化された関数を得る.  
+遅延評価戦略なので, 引数を適用したあとに引数なしでoperator()を呼ぶことで評価される.
+
+例：
+
+```cpp
+struct Sum 
+{
+    template < class Head, class... Tail >
+    constexpr auto operator()(Head&& head, Tail&&... tail) const{
+        auto result = head;
+        (void)std::initializer_list<int>{ (void( result += tail),0)... };
+        return result;
+    }
+};
+    constexpr auto sum = Sum{};
+  
+    // 可変長引数関数のカリー化
+    constexpr auto curried_sum = cranberries::curry(sum);
+    
+    // 最後に引数なしでoperator()を呼ばないと評価されない
+    static_assert(curried_sum(1)(2)(3)(4)(5)() == 15, "");
+    // 一度に複数の引数を渡せるようにもした(カリー化とはいったい...)
+    static_assert(curried_sum(1, 2, 3)(4)(5)() == 15, "");
+```
+
+* curry_ <N> ( 関数 )
+
+作用：  
+渡せる引数の上限が決まっているカリー化された関数を得る  
+N個の引数を渡すと評価される
+
+例：
+
+```cpp
+struct Sum 
+{
+    template < class Head, class... Tail >
+    constexpr auto operator()(Head&& head, Tail&&... tail) const{
+        auto result = head;
+        (void)std::initializer_list<int>{ (void( result += tail),0)... };
+        return result;
+    }
+};
+
+constexpr int test(int,int,int) { return 5; }
+
+
+    // 引数を固定したカリー化, N個目の引数が適用されると自動で戻り値が返ってくる
+    constexpr int value = cranberries::curry_<4>(sum)(1)(2)(3)(4);
+    static_assert(value==10, "");
+    // 関数ポインタから自動で引数の数を推論できる
+    static_assert(cranberries::curry_(test)(0)(0)(0)==5, "");
+```
