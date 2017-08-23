@@ -14,7 +14,7 @@ cranberries/func_util/composition.hpp
 
 ### クラス
 
-* composition_t<F,G>
+* **composition_t<F,G>**
 
 宣言：
 
@@ -35,7 +35,11 @@ cranberries/func_util/composition.hpp
 
 メンバ関数：
 
-**operator()(Args...)**
+**decltype(auto) operator()(Args...)**
+
+Function Call.  
+合成関数に引数を渡して評価した結果を返す.  
+( F(G(Args...))を実行する ).
 
 ```cpp
     template < class... Args >
@@ -48,6 +52,8 @@ cranberries/func_util/composition.hpp
     constexpr decltype(auto) operator()(Args&&... args) const &&
 ```
 
+### 関数
+
 * `composition(関数1, 関数2, 関数3, ... , 関数N)`
 
 宣言：
@@ -57,6 +63,11 @@ template < class F, class G >
 constexpr
 composition_t<std::decay_t<F>, std::decay_t<G>>
 composition(F&& f, G&& g) noexcept;
+
+template < class F, class G, class... Rest >
+constexpr
+auto
+composition(F&& f, G&& g, Rest&&... rest) noexcept;
 ```
 
 作用：
@@ -77,6 +88,79 @@ h(2); // g(f(2)) と同じ
 
 cranberries/func_util/curry.hpp
 
+### クラス
+
+* **curried<Fn>**
+
+定義：
+
+```cpp
+  template<typename Fn>
+  class curried
+```
+
+コンストラクタ：
+
+```cpp
+    constexpr curried(const Fn& fn) noexcept;
+    constexpr curried(Fn&& fn) noexcept;
+    constexpr curried() noexcept;
+```
+
+メンバ関数：
+
+**decltype(auto) operator()(Args...)**
+
+カリー化された関数に引数を部分適用をした関数を返す.  
+引数なしで呼ばれたときに関数を評価する.
+
+```cpp
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) & noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) && noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) const& noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) const&& noexcept;
+```
+
+* **curried_<N, Fn>**
+
+定義：
+
+```cpp
+  template<size_t N, typename Fn>
+  class curried_
+```
+
+コンストラクタ：
+
+```cpp
+    constexpr curried(const Fn& fn) noexcept;
+    constexpr curried(Fn&& fn) noexcept;
+    constexpr curried() noexcept;
+```
+
+メンバ関数：
+
+**decltype(auto) operator()(Args...)**
+
+カリー化された関数に引数を部分適用をした関数を返す.  
+N個目の部分適用されたときに関数を評価する.
+
+```cpp
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) & noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) && noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) const& noexcept;
+    template<typename ...Args>
+    constexpr decltype(auto) operator()(Args&& ...args) const&& noexcept;
+```
+
+
 * `curry(関数)`
 
 宣言：
@@ -92,7 +176,7 @@ cranberries/func_util/curry.hpp
 
 作用：  
 カリー化された関数を得る.  
-遅延評価戦略なので, 引数を適用したあとに引数なしでoperator()を呼ぶことで評価される.
+クラスcurriedは遅延評価戦略なので, 引数を適用したあとに引数なしでoperator()を呼ぶことで評価される.
 
 例：
 
