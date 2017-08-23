@@ -30,7 +30,7 @@ h(2); // g(f(2)) と同じ
 
 ## 関数のカリー化
 
-cranberries/func_util/composition.hpp
+cranberries/func_util/curry.hpp
 
 * curry(関数)
 
