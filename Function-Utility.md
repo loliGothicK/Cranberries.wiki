@@ -12,7 +12,52 @@ cranberries/func_util.hppをインクルードすればすべて含まれる.
 
 cranberries/func_util/composition.hpp
 
-* composition(関数1, 関数2, 関数3, ... , 関数N)
+### クラス
+
+* composition_t<F,G>
+
+宣言：
+
+```cpp
+  template < class F, class G >
+  class composition_t;
+```
+
+コンストラクタ：
+
+```
+    constexpr composition_t(const F& f, const G& g) noexcept
+    constexpr composition_t(F&& f, const G& g) noexcept
+    constexpr composition_t(const F& f, G&& g) noexcept
+    constexpr composition_t(F&& f, G&& g) noexcept
+    constexpr composition_t() noexcept
+```
+
+メンバ関数：
+
+**operator()(Args...)**
+
+```cpp
+    template < class... Args >
+    constexpr decltype(auto) operator()(Args&&... args) &
+    template < class... Args >
+    constexpr decltype(auto) operator()(Args&&... args) const &
+    template < class... Args >
+    constexpr decltype(auto) operator()(Args&&... args) &&
+    template < class... Args >
+    constexpr decltype(auto) operator()(Args&&... args) const &&
+```
+
+* `composition(関数1, 関数2, 関数3, ... , 関数N)`
+
+宣言：
+
+```cpp
+template < class F, class G >
+constexpr
+composition_t<std::decay_t<F>, std::decay_t<G>>
+composition(F&& f, G&& g) noexcept;
+```
 
 作用：
 
@@ -33,6 +78,17 @@ h(2); // g(f(2)) と同じ
 cranberries/func_util/curry.hpp
 
 * `curry(関数)`
+
+宣言：
+
+```cpp
+  template < class F >
+  inline constexpr
+  curried<std::decay_t<F>>
+  curry(F&& f) noexcept;
+
+```
+
 
 作用：  
 カリー化された関数を得る.  
