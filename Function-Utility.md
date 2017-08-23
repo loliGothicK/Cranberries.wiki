@@ -160,6 +160,7 @@ N個目の部分適用されたときに関数を評価する.
     constexpr decltype(auto) operator()(Args&& ...args) const&& noexcept;
 ```
 
+### 関数
 
 * `curry(関数)`
 
