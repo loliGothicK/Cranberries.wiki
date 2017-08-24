@@ -90,7 +90,7 @@ cranberries/func_util/curry.hpp
 
 ### クラス
 
-* **curried<Fn>**
+* **`curried<Fn>`**
 
 定義：
 
