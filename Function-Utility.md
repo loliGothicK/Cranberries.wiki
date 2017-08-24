@@ -242,7 +242,7 @@ constexpr int test(int,int,int) { return 5; }
 
 **All Apply 演算子 <<=**
 
-**decltype(auto) operator <<= ( F, Tuple )**
+**decltype(auto) operator <<= ( F, Tuple )**  
 **decltype(auto) operator <<= ( F, A )**
 
 作用：
@@ -350,9 +350,69 @@ int main() {
 とすると `args...` からR個選ぶ順列をすべて f に適用してくれる.  
 N  = `sizeof...(args)` としたとき,  
 f は **N! / (N-R)!** 回呼ばれる.  
+Rはフォルト（permutaion<>）でNになるようになっている.  
 Rより `sizeof...(args)` が少ないbindの呼び出しはstatic_assertになる.  
 `args...` がすべて同じ型でない場合もstatic_assertになる.  
+`args...` は比較可能でなければならず, ソート済みでなければならない.  
 イテレータのスワップを行うためコンパイル時計算不可能.
+
+例：
+
+```cpp
+int main() {
+  auto println = [](auto&& head, auto&&... tail) {
+    std::cout << head;
+    (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
+    std::cout << std::endl;
+  };
+
+  println |= permutation<2>::bind(1, 2, 3);
+  // 1 2
+  // 1 3
+  // 2 1
+  // 2 3
+  // 3 1
+  // 3 2
+}
+```
+
+**combination&lt;R&gt;**
+
+` f |= combination<R>::bind(args...) `
+
+とすると `args...` からR個選ぶ組み合わせをすべて f に適用してくれる.  
+N  = `sizeof...(args)` としたとき,  
+f は **N! / (R!(N-R)!)** 回呼ばれる.  
+Rはフォルト（permutaion<>）でNになるようになっている.  
+Rより `sizeof...(args)` が少ないbindの呼び出しはstatic_assertになる.  
+`args...` がすべて同じ型でない場合もstatic_assertになる.  
+`args...` は比較可能でなければならず, ソート済みでなければならない.  
+イテレータのスワップを行うためコンパイル時計算不可能.
+
+例：
+
+```cpp
+int main() {
+  auto println = [](auto&& head, auto&&... tail) {
+    std::cout << head;
+    (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
+    std::cout << std::endl;
+  };
+
+  println |= combination<2>::bind(1, 2, 3);
+  // 1 2
+  // 1 3
+  // 2 3
+}
+```
+
+**chunk<N, randomized<Times>>**
+
+` f |= chunk<N, randomized<Times>>bind(args...) `
+
+とすると `args...` をからN個をランダムに選んでTimes回 f に渡すことができる.  
+f は Times 回呼ばれる.  
+内部でstd::mt19937が状態を持つので, コンパイル時計算不可能.
 
 例：
 
@@ -367,13 +427,6 @@ int main() {
   
   using namespace cranberries::func_util;
   
-  println <<= add |= adjacent<2>::bind(1, 2, 3, 4, 5); // 3 5 7 9
-  
-  /* [ Note: 
-    add |= chunk<2>::apply(1, 2, 3, 4, 5)
-    returns tuple like bellow
-    [add(1,2), add(2,3), add(3,4), add(4,5)] => [3, 5, 7, 9]
-    
-    - end note]*/
+  println <<= add |= chunk<2, randomized<10>>::bind(1, 2, 3, 4, 5, 6, 7); // 5 7 4 8 7 6 3 10 8 6 (一例)
 }
 ```
