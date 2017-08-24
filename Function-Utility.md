@@ -406,7 +406,7 @@ int main() {
 }
 ```
 
-**chunk<N, randomized<Times>>**
+**chunk&lt;N, randomized&lt;Times&gt;&gt;**
 
 ` f |= chunk<N, randomized<Times>>bind(args...) `
 
