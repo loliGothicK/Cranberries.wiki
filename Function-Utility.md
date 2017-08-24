@@ -230,3 +230,150 @@ constexpr int test(int,int,int) { return 5; }
     // 関数ポインタから自動で引数の数を推論できる
     static_assert(cranberries::curry_(test)(0)(0)(0)==5, "");
 ```
+
+## 関数への引数の適用
+
+関数に引数を（いろいろな方法で）適用するための演算子オーバーロードと補助クラス群が含まれる.  
+これらは **cranberries::func_util** 名前空間に存在する.
+
+このライブラリは黒魔術と言ってよい実装になっている + MSVCとそれ以外で宣言が異なるので宣言・定義など省略する.  
+
+### 演算子
+
+**All Apply 演算子 <<=**
+
+**decltype(auto) operator <<= ( F, Tuple )**
+**decltype(auto) operator <<= ( F, A )**
+
+作用：
+
+` f <<= tuple `  
+としたとき, tupleの要素をすべて f 渡して f を呼び出す.  
+C++17（Cranberries.Utilityにもあるけど）のapply(f, tuple)と同様の作用を持つ.
+
+単一要素の場合, tupleでなくても良い.
+
+` f <<= 2 `
+
+のようにできる.
+
+
+***
+
+**Each Apply 演算子 |=**
+
+**decltype(auto) operator |= ( F, Tuple )**
+
+作用：
+
+` f |= tuple `
+
+としたとき, tupleの要素を一つづつ f に適用して実行する.  
+戻り値 f のすべての呼び出し結果が void でないなら tuple で返る.  
+一つでも void を返す f のオーバーロードがあれば 戻り値は void になる.
+
+### 補助クラス
+
+operator |= に渡すことで様々な条件で関数に引数を適用できるようになる.  
+共通してstatic関数bindがあり, これを呼び出して値をbindするとoperator |= に渡すことができるプロキシクラスが生成される.
+
+**chunk&lt;N&gt;**
+
+` f |= chunk<N>::bind(args...) `
+
+とすると `args...` をN個ずつ f に渡すことができる.  
+f は `sizeof...(args)/N` 回呼ばれ, 末尾のあまりは読み捨てられる.  
+`f` , `args...` が共にコンパイル時定数のとき, コンパイル時計算可能.
+
+例：
+
+```cpp
+int main() {
+  auto println = [](auto&& head, auto&&... tail) {
+    std::cout << head;
+    (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
+    std::cout << std::endl;
+  };
+  auto add = [](auto _1, auto_2) { return _1 + _2; }
+  
+  using namespace cranberries::func_util;
+  
+  println <<= add |= chunk<2>::bind(1, 2, 3, 4, 5, 6, 7); // 3 7 11
+  
+  /* [ Note: 
+    add |= chunk<2>::apply(1, 2, 3, 4, 5, 6, 7)
+    returns tuple like bellow
+    [add(1,2), add(3,4), add(5,6)] => [3, 7, 11]
+    and 7 is discarded.
+    
+    - end note]*/
+}
+```
+
+**adjacent&lt;N&gt;**
+
+` f |= adjacent<N>::bind(args...) `
+
+とすると `args...` を隣接N個ずつ f に渡すことができる.  
+f は `sizeof...(args)-N+1` 回呼ばれる.  
+Nより `sizeof...(args)` が少ないbindの呼び出しはstatic_assertになる.  
+`f` , `args...` が共にコンパイル時定数のとき, コンパイル時計算可能.
+
+例：
+
+```cpp
+int main() {
+  auto println = [](auto&& head, auto&&... tail) {
+    std::cout << head;
+    (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
+    std::cout << std::endl;
+  };
+  auto add = [](auto _1, auto_2) { return _1 + _2; }
+  
+  using namespace cranberries::func_util;
+  
+  println <<= add |= adjacent<2>::bind(1, 2, 3, 4, 5); // 3 5 7 9
+  
+  /* [ Note: 
+    add |= chunk<2>::apply(1, 2, 3, 4, 5)
+    returns tuple like bellow
+    [add(1,2), add(2,3), add(3,4), add(4,5)] => [3, 5, 7, 9]
+    
+    - end note]*/
+}
+```
+
+**permutation&lt;R&gt;**
+
+` f |= permutaion<R>::bind(args...) `
+
+とすると `args...` からR個選ぶ順列をすべて f に適用してくれる.  
+N  = `sizeof...(args)` としたとき,  
+f は **N! / (N-R)!** 回呼ばれる.  
+Rより `sizeof...(args)` が少ないbindの呼び出しはstatic_assertになる.  
+`args...` がすべて同じ型でない場合もstatic_assertになる.  
+イテレータのスワップを行うためコンパイル時計算不可能.
+
+例：
+
+```cpp
+int main() {
+  auto println = [](auto&& head, auto&&... tail) {
+    std::cout << head;
+    (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
+    std::cout << std::endl;
+  };
+  auto add = [](auto _1, auto_2) { return _1 + _2; }
+  
+  using namespace cranberries::func_util;
+  
+  println <<= add |= adjacent<2>::bind(1, 2, 3, 4, 5); // 3 5 7 9
+  
+  /* [ Note: 
+    add |= chunk<2>::apply(1, 2, 3, 4, 5)
+    returns tuple like bellow
+    [add(1,2), add(2,3), add(3,4), add(4,5)] => [3, 5, 7, 9]
+    
+    - end note]*/
+}
+```
