@@ -14,7 +14,7 @@ cranberries/func_util/composition.hpp
 
 ### クラス
 
-* **composited<F,G>**
+* **composited&lt;F,G&gt;**
 
 宣言：
 
@@ -90,7 +90,7 @@ cranberries/func_util/curry.hpp
 
 ### クラス
 
-* **`curried<Fn>`**
+* **curried&lt;Fn&gt;**
 
 定義：
 
@@ -125,7 +125,7 @@ cranberries/func_util/curry.hpp
     constexpr decltype(auto) operator()(Args&& ...args) const&& noexcept;
 ```
 
-* **curried_<N, Fn>**
+* **curried_&lt;N, Fn&gt;**
 
 定義：
 
