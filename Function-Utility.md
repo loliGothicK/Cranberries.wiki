@@ -408,7 +408,7 @@ int main() {
 
 **chunk&lt;N, randomized&lt;Times&gt;&gt;**
 
-` f |= chunk<N, randomized<Times>>bind(args...) `
+` f |= chunk<N, randomized<Times>>::bind(args...) `
 
 とすると `args...` をからN個をランダムに選んでTimes回 f に渡すことができる.  
 f は Times 回呼ばれる.  
