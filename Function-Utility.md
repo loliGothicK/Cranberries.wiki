@@ -410,7 +410,7 @@ int main() {
 
 ` f |= chunk<N, randomized<Times>>::bind(args...) `
 
-とすると `args...` をからN個をランダムに選んでTimes回 f に渡すことができる.  
+とすると `args...` からN個をランダムに選んでTimes回 f に渡すことができる.  
 f は Times 回呼ばれる.  
 内部でstd::mt19937が状態を持つので, コンパイル時計算不可能.
 
