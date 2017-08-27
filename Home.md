@@ -11,7 +11,7 @@ gccだと5から, clangだと3.5からである.
 | ライブラリ        | GCC       | Clang      | Visual Studio|
 | ---------------- |:---------:| :--------: | :-----------:|
 | type_traits      | 5以上     | 3.5以上     | 2017以上     |
-| pack_operations  | 5以上     | 3.5以上     | 2017以上[^1] |
+| pack_operations  | 5以上     | 3.5以上     | 2017以上<sup>[*1](#note1)</sup> |
 | interval         | 5以上     | 3.5以上     | 2017以上     |
 | meta_bind        | 5以上     | 3.5以上     | 2017以上     |
 | interpolation    | 5以上     | 3.5以上     | 2017以上     |
@@ -23,5 +23,5 @@ gccだと5から, clangだと3.5からである.
 | stream           | **6以上** | **3.8以上** | 2017以上     |
 | function utility | **6以上** | **4.0以上** | 2017以上     |
 
-[^1]: Partial Support: pack_slicerにvalue packを渡すと実体化に失敗する.
+<small id="note1">Partial Support: pack_slicerにvalue packを渡すと実体化に失敗する.</small>
 
