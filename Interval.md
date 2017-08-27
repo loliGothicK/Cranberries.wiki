@@ -13,7 +13,7 @@ a と b を含めた a と b の間にある実数全体の成す区間 **[a,b]*
 [a,b] := { x∈**R** | a ≦ x ≦ b}
 
 となる.  
-以降区間をX,Yなどと書く.
+**以降区間をX,Yなどと書き, X=[a,b],Y=[c,d]であるとする.**
 
 # 区間演算
 
@@ -56,7 +56,7 @@ F(X) = [a,b]
 
 T型は全順序を満たす体でなければならない.
 
-**だがしかし, 今の段階では `double`, `long double` 以外の型でいかなる計算が行われるのかは不明.**
+**だがしかし, 今の段階では `float`, `double`, `long double` 以外の型でいかなる計算が行われるのかは不明.**
 
 実用的に, 区間演算を使って何やら計算をするときは実数型を使うのでそれしか書いてない.
 
@@ -73,7 +73,100 @@ IEEE754に備わっている方向付き丸めの機能をいじれる言語はC
 宣言：
 
 ```cpp
-template < typename T >
+template < typename T = double >
 class interval;
 ```
 
+コンストラクタ：
+
+```cpp
+    constexpr interval() noexcept : interval{ T{}, T{} } {};
+    constexpr interval( T const&, T const& );
+    constexpr interval( T const& v ) noexcept : interval{ v, v } {};
+    constexpr interval( std::pair<T, T> p ) : interval{ p.first, p.second } {}
+
+    /*  copy ctor  */
+    constexpr interval( interval const& ) noexcept;
+    /*  move ctor  */
+    constexpr interval( interval&& ) noexcept;
+    /*  Copy Assignment Op  */
+    constexpr interval& operator=( interval const& ) noexcept;
+    /*  Move assignment Op  */
+    constexpr interval& operator=( interval&& ) noexcept;
+```
+
+メンバ関数：
+
+```cpp
+    /*  increment/decrement Op  */
+    constexpr auto& operator ++() noexcept;
+    constexpr auto operator ++( int ) noexcept;
+    constexpr auto& operator --() noexcept;
+    constexpr auto operator --( int ) noexcept;
+
+    constexpr interval operator-() const noexcept;
+
+    /*  numeric functions  */
+    constexpr auto inverse() const;
+
+    /*  interval functions  */
+    constexpr T mid() const noexcept;
+    constexpr T wid() const noexcept;
+    constexpr T width() const noexcept;
+    constexpr T rad() const noexcept;
+    constexpr T middle() const noexcept;
+    constexpr T norm() const noexcept;
+    constexpr T mig() const noexcept;
+    constexpr T mag() const noexcept;
+    constexpr bool is_singleton() const noexcept;
+
+    /*  accessors  */
+    // getter
+    constexpr T lower() const& noexcept;
+    constexpr T upper() const& noexcept;
+    constexpr T& lower() & noexcept;
+    constexpr T& upper() & noexcept;
+    constexpr T lower() const&& = delete;
+    constexpr T upper() const&& = delete;
+    constexpr T&& lower() && noexcept;
+    constexpr T&& upper() && noexcept;
+
+    constexpr void swap( interval& x ) noexcept;
+
+```
+
+**++X**
+
+作用：
+X=[a,b]の上下限をインクリメントしXを返す.
+
+
+**X++**
+
+作用：
+X=[a,b]の上下限をインクリメントしインクリメントする前の区間を返す.
+
+*--*X**
+
+作用：
+X=[a,b]の上下限をデクリメントしXを返す.
+
+
+**X--**
+
+作用：
+X=[a,b]の上下限をデクリメントしデクリメントする前の区間を返す.
+
+**-X**
+
+作用：
+[-b,-a]を返す.
+
+
+フレンド関数：
+
+```cpp
+    friend std::ostream& operator<< (std::ostream& os, interval const& v) {
+      return os << "[" << v.lower_ << ", " << v.upper_ << "]";
+    }
+```
