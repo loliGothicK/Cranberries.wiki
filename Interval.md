@@ -162,6 +162,58 @@ X=[a,b]の上下限をデクリメントしデクリメントする前の区間�
 作用：
 [-b,-a]を返す.
 
+**X.inverse()**
+
+作用：
+[1/b,1/a]を返す.
+
+**X.wid(), X.width()**
+
+作用：
+b-aを返す.
+
+**X.mid(), X.middle()**
+
+作用：
+(a+b)/2を返す.
+
+**X.rad()**
+
+作用：
+b - a/2を返す.
+
+**X.norm(), X.mag()**
+
+作用：
+max(|a|, |b|)を返す.
+
+**X.mig()**
+
+作用：
+min(|a|, |b|)を返す.
+
+**X.is_singleton()**
+
+作用：
+a==bを返す.
+
+**X.lower()**
+
+作用：
+aを返す.
+
+**X.upper()**
+
+作用：
+bを返す.
+
+**X.swap(Y)**
+
+作用：
+X, Yを入れ替える.
+
+
+
 
 フレンド関数：
 
@@ -170,3 +222,47 @@ X=[a,b]の上下限をデクリメントしデクリメントする前の区間�
       return os << "[" << v.lower_ << ", " << v.upper_ << "]";
     }
 ```
+
+**ostream << X**
+
+作用：
+ostreamに"[a, b]"を出力する.
+
+
+# 演算子
+
++, -, *, / が使える.
+
+区間 + 区間  
+区間 + 実数  
+実数 + 区間
+
+ができる, 型が異なってもcommon_typeですり合わせが行われる.
+
+X / Y
+とした時, Yが0を含む区間の場合は例外が発生する.
+
+複合代入演算子+=, -=, *=, /= も使える.
+
+# 区間の比較
+
+## interval ordering
+
+弱順序
+
+interval_less(X,Y)  
+interval_less(X,Y)  
+interval_less(X,Y)  
+interval_less(X,Y)  
+interval_less(X,Y)  
+interval_less(X,Y)  
+X < Y は  
+a < c かつ b < d  
+のときtrueになる
+
+X > Y は  
+a > c かつ b > d  
+のときtrueになる
+
+これは推移律も満たさない
+
