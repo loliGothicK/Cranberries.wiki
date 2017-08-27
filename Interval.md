@@ -362,53 +362,61 @@ partial_greater(X,Y)
 計算結果が複素数になる場合にも例外が発生する.
 
 fused multiply add
+
 fma( X, Y, Z )
 
 torigonometric functions
-sin( X )
-cos( X )
-tan( X )
-sec( X )
-csc( X )
-cot( X )
-asec( X )
-acsc( X )
-acot( X )
-sech( X )
-csch( X )
-coth( X )
-asech( X )
-acsch( X )
-acoth( X )
-asin( X )
-acos( X )
-atan( X )
+
+sin( X )  
+cos( X )  
+tan( X )  
+sec( X )  
+csc( X )  
+cot( X )  
+asec( X )  
+acsc( X )  
+acot( X )  
+sech( X )  
+csch( X )  
+coth( X )  
+asech( X )  
+acsch( X )  
+acoth( X )  
+asin( X )  
+acos( X )  
+atan( X )  
 
 hyperbolic functions
-sinh( X )
-cosh( X )
-tanh( X )
-asinh( X )
-acosh( X )
-atanh( X )
+
+sinh( X )  
+cosh( X )  
+tanh( X )  
+asinh( X )  
+acosh( X )  
+atanh( X )  
 
 exponential & logarithmic functions
-log( X )
-log10( X )
-log2( X )
-log1p( X )
-exp( X )
-exp2( X )
-expm1( X )
+
+log( X )  
+log10( X )  
+log2( X )  
+log1p( X )  
+exp( X )  
+exp2( X )  
+expm1( X )  
 
 power math & absolute function
-pow( X, n )
-sqrt( X )
-abs( X )
+
+pow( X, n )  
+sqrt( X )  
+abs( X )  
 
 error functions
-erf( x )
-erfc( x )
+
+erf( x )  
+erfc( x )  
+
+others
 
 in( X, Y )  
 XがYに含まれる場合trueを返す.
