@@ -246,9 +246,58 @@ X / Y
 
 # 区間の比較
 
+区間 (比較演算子) 区間  
+区間 (比較演算子) 実数  
+実数 (比較演算子) 区間  
+
+が行える  
+実数xは点区間 [x,x] として扱われる
+
+## Equivalent
+
+X == Y は  
+a==c かつ c==d  
+のときtrueになる
+
+X != Y は  
+!(X == Y)になる
+
+## weak ordering
+
+厳密で弱い順序  
+区間のソートに使える比較演算子はこれだけ  
+演算子の実装はこれ
+
+weak_less(X,Y)  
+weak_greater(X,Y)  
+weak_less_or_equal(X,Y)  
+weak_greater_or_equal(X,Y)  
+
+weak orderingでは
+
+weak_less(X,Y) は  
+a < c  
+のときtrueになる  
+a == c のとき かつ c < d  
+のときtrueになる  
+それ以外の場合はfalseになる
+
+weak_greater(X,Y) は  
+a > c  
+のときtrueになる  
+a == c のとき かつ c > d  
+のときtrueになる  
+それ以外の場合はfalseになる
+
+weak_less_or_equal, weak_greater_or_equal も同様
+
+これは推移律を満たす.  
+推移律を満たすのでこの関数は演算子の実装として使われている.  
+`X < Y` は `weak_less(X,Y)` と等しい.
+
 ## interval ordering
 
-弱順序
+半順序
 
 interval_less(X,Y)  
 interval_greater(X,Y)  
@@ -256,18 +305,129 @@ interval_less_or_equal(X,Y)
 interval_greater_or_equal(X,Y)  
 interval_unordered(X,Y)  
 
+interval orderingでは
 
-X < Y は  
-a < c かつ b < d  
+interval_less(X,Y) は  
+b < c  
 のときtrueになる
 
-X > Y は  
-a > c かつ b > d  
+interval_greater(X,Y) は  
+a > d  
 のときtrueになる
 
-これは推移律を満たさない
+interval_less_or_equal, interval_greater_or_equal も同様
+
+これは推移律を満たさない.  
+推移律を満たさないので関数としてのみサポートされている.  
 
 interval_unordered(X,Y)は  
 interval_less(X,Y)  
 interval_greater(X,Y) 
 が共にfalseとなる場合にtrueを返す.
+
+## partial ordering
+
+半順序
+
+partial_less(X,Y)  
+partial_greater(X,Y)  
+partial_less_or_equal(X,Y)  
+partial_greater_or_equal(X,Y)  
+partial_unordered(X,Y)  
+
+partial orderingでは
+
+partial_less(X,Y) は  
+a < c かつ b < d  
+のときtrueになる
+
+partial_greater(X,Y) は  
+a > c かつ b > d  
+のときtrueになる
+
+partial_less_or_equal, partial_greater_or_equal も同様
+
+これは推移律を満たさない.  
+推移律を満たさないので関数としてのみサポートされている.  
+
+partial_unordered(X,Y)は  
+partial_less(X,Y)  
+partial_greater(X,Y) 
+が共にfalseとなる場合にtrueを返す.
+
+## 関数群
+
+不連続点を含む場合は例外が発生する.  
+また, 浮動小数点で表せる限界を超える場合にも例外が発生する.  
+計算結果が複素数になる場合にも例外が発生する.
+
+fused multiply add
+fma( X, Y, Z )
+
+torigonometric functions
+sin( X )
+cos( X )
+tan( X )
+sec( X )
+csc( X )
+cot( X )
+asec( X )
+acsc( X )
+acot( X )
+sech( X )
+csch( X )
+coth( X )
+asech( X )
+acsch( X )
+acoth( X )
+asin( X )
+acos( X )
+atan( X )
+
+hyperbolic functions
+sinh( X )
+cosh( X )
+tanh( X )
+asinh( X )
+acosh( X )
+atanh( X )
+
+exponential & logarithmic functions
+log( X )
+log10( X )
+log2( X )
+log1p( X )
+exp( X )
+exp2( X )
+expm1( X )
+
+power math & absolute function
+pow( X, n )
+sqrt( X )
+abs( X )
+
+error functions
+erf( x )
+erfc( x )
+
+in( X, Y )  
+XがYに含まれる場合trueを返す.
+
+
+subset( X, Y )  
+XがYの部分集合である場合trueを返す.
+
+proper_subset( X, Y )  
+XがYの新部分集合である場合trueを返す.
+
+overlap( X, Y )  
+XとYが共通部分を持つ場合trueを返す.
+
+intersect( X, X )  
+XとYが共通部分の区間を返す.
+
+max( X, Y, ... )  
+最大の区間を返す.
+
+min( X, Y, ... )  
+最小の区間を返す.
