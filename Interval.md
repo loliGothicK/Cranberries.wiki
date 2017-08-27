@@ -251,11 +251,12 @@ X / Y
 弱順序
 
 interval_less(X,Y)  
-interval_less(X,Y)  
-interval_less(X,Y)  
-interval_less(X,Y)  
-interval_less(X,Y)  
-interval_less(X,Y)  
+interval_greater(X,Y)  
+interval_less_or_equal(X,Y)  
+interval_greater_or_equal(X,Y)  
+interval_unordered(X,Y)  
+
+
 X < Y は  
 a < c かつ b < d  
 のときtrueになる
@@ -264,5 +265,9 @@ X > Y は
 a > c かつ b > d  
 のときtrueになる
 
-これは推移律も満たさない
+これは推移律を満たさない
 
+interval_unordered(X,Y)は  
+interval_less(X,Y)  
+interval_greater(X,Y) 
+が共にfalseとなる場合にtrueを返す.
