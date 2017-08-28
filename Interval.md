@@ -73,7 +73,7 @@ template < typename T = double >
 class interval;
 ```
 
-コンストラクタ：
+コンストラクタと特殊メンバ関数：
 
 ```cpp
     constexpr interval() noexcept : interval{ T{}, T{} } {};
@@ -89,7 +89,22 @@ class interval;
     constexpr interval& operator=( interval const& ) noexcept;
     /*  Move assignment Op  */
     constexpr interval& operator=( interval&& ) noexcept;
+    
+    ~interval() = default;
 ```
+
+デフォルトコンストラクタ, コピーコンストラクタ, ムーブコンストラクタ, デフォルトデスタラクタ, コピー代入, ムーブ代入がすべて定義されている.
+
+ユーザー定義コンストラクタとして  
+interval(const T& a, const T& b)  
+という上下限を引数に取るコンストラクタがあるが  
+b < a である場合例外が発生する.
+
+また  
+interval(const T& v)  
+というコンストラクタがあるので, T型が暗黙にinterval<T>に変換される可能性あることに注意されたい.
+このコンストラクタにより, `intervl<double>` を引数に取る関数には `1.0` のような数値を渡すことができ,  
+[1.0, 1.0] のような点区間に暗黙に変換される.
 
 メンバ関数：
 
@@ -356,6 +371,7 @@ partial_greater(X,Y)
 不連続点を含む場合は例外が発生する.  
 また, 浮動小数点で表せる限界を超える場合にも例外が発生する.  
 計算結果が複素数になる場合にも例外が発生する.
+
 
 fused multiply add
 
