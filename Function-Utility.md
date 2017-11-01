@@ -383,7 +383,7 @@ int main() {
 とすると `args...` からR個選ぶ組み合わせをすべて f に適用してくれる.  
 N  = `sizeof...(args)` としたとき,  
 f は **N! / (R!(N-R)!)** 回呼ばれる.  
-Rはフォルト（permutaion<>）でNになるようになっている.  
+Rはデフォルト（permutaion<>）でNになるようになっている.  
 Rより `sizeof...(args)` が少ないbindの呼び出しはstatic_assertになる.  
 `args...` がすべて同じ型でない場合もstatic_assertになる.  
 `args...` は比較可能でなければならず, ソート済みでなければならない.  
@@ -423,10 +423,12 @@ int main() {
     (void)cranberries::Swallows{ (void(std::cout << " " << tail),0)... };
     std::cout << std::endl;
   };
-  auto add = [](auto _1, auto_2) { return _1 + _2; }
+  auto add = [](auto _1, auto _2) { return _1 + _2; }
   
   using namespace cranberries::func_util;
   
-  println <<= add |= chunk<2, randomized<10>>::bind(1, 2, 3, 4, 5, 6, 7); // 5 7 4 8 7 6 3 10 8 6 (一例)
+  // (一例)
+  // 5 7 4 8 7 6 3 10 8 6 
+  println <<= add |= chunk<2, randomized<10>>::bind(1, 2, 3, 4, 5, 6, 7);
 }
 ```
